@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RePract promo film</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* The film is one 1920x1080 stage. Nothing here moves by itself: film.js sets every moving property for a given
+   time, so that any frame can be drawn on request (see make.py). Colours and type follow the project page. */
+:root {
+  --bg: #050607; --surface: #0d0f12; --surface-2: #15181d;
+  --ink: #f4f5f7; --ink-2: #9aa0aa; --ink-3: #5c626d;
+  --line: rgba(255, 255, 255, 0.09); --line-2: rgba(255, 255, 255, 0.18);
+  --blue: #4f7dff; --blue-2: #8fb0ff; --pass: #3ddc84; --fail: #ff5a4f;
+  --sans: "Geist", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; overflow: hidden; }
+#film { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink);
+  font-family: var(--sans); transform-origin: 0 0; -webkit-font-smoothing: antialiased; }
+.scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+.scene > *, .abs { position: absolute; }
+img { display: block; }
+
+h1 { font-size: 150px; line-height: 0.98; letter-spacing: -0.047em; font-weight: 600; }
+h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.042em; font-weight: 600; white-space: nowrap; }
+h2.small { font-size: 56px; letter-spacing: -0.035em; }
+.dim { color: var(--ink-3); }
+h1 .dim { color: var(--ink-2); }
+.kicker { font: 500 21px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+.kicker.blue { color: var(--blue-2); }
+.mark { font: 600 40px/1 var(--sans); letter-spacing: -0.035em; color: var(--blue-2); }
+.lede { font-size: 31px; line-height: 1.36; letter-spacing: -0.012em; color: var(--ink-2); }
+.fine { font: 400 20px/1.45 var(--mono); letter-spacing: 0.02em; color: var(--ink-3); }
+.tag { font: 500 17px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap;
+  padding: 10px 13px; border: 1px solid var(--line-2); border-radius: 8px; background: rgba(5, 6, 7, 0.62); }
+.tag.real { color: #06140b; background: var(--pass); border-color: var(--pass); }
+.glow { inset: 0; background: radial-gradient(ellipse 60% 55% at 62% 46%, rgba(79, 125, 255, 0.16), transparent 70%); }
+.card { border-radius: 26px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.card > img { width: 100%; height: 100%; object-fit: cover; }
+.card > .tag { position: absolute; left: 18px; top: 18px; }
+
+/* opening */
+#open-clip { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* the caption sits at the top: the part this scene is about is at the bottom of the recording */
+#open-shade { inset: 0; background: linear-gradient(to bottom, rgba(5, 6, 7, 0.9) 0%, rgba(5, 6, 7, 0.55) 22%, rgba(5, 6, 7, 0) 46%); }
+.cap { left: 120px; top: 92px; font-size: 76px; line-height: 1.04; letter-spacing: -0.04em; font-weight: 600; white-space: nowrap; }
+
+/* looks seated */
+.verdict { position: absolute; left: 18px; bottom: 18px; font: 500 22px/1 var(--sans); padding: 12px 16px; border-radius: 10px;
+  background: rgba(5, 6, 7, 0.78); border: 1px solid var(--line-2); }
+.verdict.bad { color: #fff; background: var(--fail); border-color: var(--fail); }
+#p-scan { background: #fff; }
+#p-scan > img { object-fit: contain; padding: 46px 10px 30px; }
+#p-scan > .tag { background: #fff; color: #5c626d; border-color: #d5d8dd; }
+.miss { left: 120px; width: 1680px; height: 110px; }
+.miss .name { position: absolute; left: 0; top: 34px; font-size: 38px; letter-spacing: -0.02em; color: var(--ink-2); }
+.miss .track { position: absolute; left: 470px; top: 38px; width: 960px; height: 34px; border-radius: 8px; background: var(--surface-2); overflow: hidden; }
+.miss .bar { display: block; height: 100%; width: 0; background: var(--ink-3); border-radius: 8px; }
+.miss .n { position: absolute; left: 1480px; top: 4px; font: 500 92px/1 var(--sans); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.miss.ours .name { color: var(--ink); font-weight: 600; }
+.miss.ours .n { color: var(--pass); }
+
+/* method */
+.beat { left: 120px; top: 356px; width: 600px; }
+.beat .kicker { display: block; }
+.beat h3 { margin-top: 26px; font-size: 68px; line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; }
+.beat p { margin-top: 30px; font-size: 30px; line-height: 1.38; color: var(--ink-2); letter-spacing: -0.01em; }
+#m-ticks { left: 120px; top: 290px; display: flex; gap: 10px; }
+#m-ticks i { display: block; width: 64px; height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+#m-ticks i b { display: block; height: 100%; width: 0; background: var(--blue); }
+#m-panel { left: 780px; top: 290px; width: 1020px; height: 574px; background: #000; }
+#m-panel img.full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#m-grid { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; background: var(--bg); }
+#m-grid img { width: 100%; height: 100%; object-fit: cover; }
+#m-gen { position: absolute; left: 110px; top: 76px; width: 800px; padding: 34px 40px 30px; border-radius: 22px;
+  background: rgba(13, 15, 18, 0.94); border: 1px solid var(--line-2); }
+#m-gen h4 { font-size: 34px; letter-spacing: -0.03em; font-weight: 600; }
+.gen-row { display: grid; grid-template-columns: 250px 1fr 1fr; align-items: center; margin-top: 20px; font-size: 24px; color: var(--ink-2); }
+.gen-row.head { font: 400 15px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-top: 26px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.gen-row.ours { color: var(--ink); font-weight: 600; }
+.gen-cell { display: flex; align-items: center; gap: 12px; font: 400 19px/1 var(--mono); }
+.pips { display: grid; grid-template-columns: repeat(8, 15px); gap: 4px; }
+.pips i { width: 15px; height: 15px; border-radius: 4px; background: #1f2329; }
+.pips i.on { background: var(--blue); }
+#m-gen .fine { margin-top: 24px; }
+
+/* one scan, many ways back */
+.stage { left: 120px; top: 236px; width: 1680px; }
+#r-fine { left: 120px; top: 928px; }
+
+/* robot */
+.run { top: 198px; width: 820px; height: 461px; background: #000; }
+.run-label { top: 160px; }
+.run-cap { top: 682px; width: 820px; font-size: 28px; line-height: 1.32; letter-spacing: -0.012em; }
+.result { left: 120px; width: 1680px; height: 64px; }
+.result .task { position: absolute; left: 0; top: 14px; font-size: 32px; font-weight: 600; letter-spacing: -0.025em; white-space: nowrap; }
+.result .who { position: absolute; top: 22px; font: 500 17px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.result .dots { position: absolute; top: 18px; display: flex; gap: 7px; }
+.result .dots i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line-2); }
+.result .dots.base i.on { background: var(--ink-2); border-color: var(--ink-2); }
+.result .dots.ours i.on { background: var(--blue); border-color: var(--blue); }
+.result .score { position: absolute; top: 8px; font: 500 40px/1 var(--sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.result .score.base { color: var(--ink-2); }
+
+/* results */
+#big { left: 112px; top: 300px; font: 600 300px/0.9 var(--sans); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#big small { font-size: 0.42em; letter-spacing: -0.03em; color: var(--blue); margin-left: 6px; }
+#chart { left: 900px; top: 232px; }
+#chart text { font-family: var(--mono); fill: var(--ink-3); font-size: 18px; }
+#chart .v { font-family: var(--sans); font-size: 22px; fill: var(--ink-2); }
+#chart .end { font-family: var(--sans); font-size: 40px; font-weight: 600; letter-spacing: -0.03em; }
+#chart .end-label { font-family: var(--sans); font-size: 21px; }
+
+/* end */
+.authors { font-size: 31px; letter-spacing: -0.01em; white-space: nowrap; }
+.authors span { margin-right: 34px; }
+.authors sup, .affil sup { font: 400 0.6em/1 var(--mono); color: var(--blue-2); margin: 0 2px; vertical-align: super; }
+.affil { font-size: 24px; color: var(--ink-2); white-space: nowrap; }
+.affil span { margin-right: 34px; }
+</style>
+</head>
+<body>
+<div id="film">
+
+  <!-- 1 · what goes wrong: a recorded real run that ends with the cover unseated -->
+  <section class="scene" id="s-open">
+    <img id="open-clip" alt="">
+    <div id="open-shade"></div>
+    <span class="tag real" style="left: 120px; bottom: 76px">Real robot · 2.4× speed</span>
+    <p class="cap" id="open-c1">A robot lowers a cover onto two shafts.</p>
+    <p class="cap" id="open-c2">The program ends. <span style="color: var(--fail)">The cover is not seated.</span></p>
+  </section>
+
+  <!-- 2 · title -->
+  <section class="scene" id="s-title">
+    <div class="glow"></div>
+    <span class="mark" id="t-kicker" style="left: 122px; top: 262px">RePract</span>
+    <h1 id="t-l1" style="left: 114px; top: 340px">Practice to Recover,</h1>
+    <h1 id="t-l2" class="dim" style="left: 114px; top: 487px">Learn to Practice.</h1>
+    <p class="lede" id="t-sub" style="left: 122px; top: 690px; font-size: 38px; white-space: nowrap">Recursive self-improvement of assembly recovery through real-to-sim practice</p>
+  </section>
+
+  <!-- 3 · a camera sees a finished assembly, the laser does not (Table 7) -->
+  <section class="scene" id="s-problem">
+    <h2 id="p-h" style="left: 116px; top: 84px">Looks seated. <span class="dim">Isn’t.</span></h2>
+    <p class="lede" id="p-lede" style="left: 120px; top: 204px; width: 1500px">A camera sees a finished assembly. A laser height map, taken after the gripper lets go, shows a gear sitting high.</p>
+    <figure class="card" id="p-rgb" style="left: 120px; top: 330px; width: 820px; height: 600px">
+      <img src="../assets/img/hero_rgb.jpg" alt="">
+      <span class="tag">Camera · RGB</span>
+      <span class="verdict">Looks seated</span>
+    </figure>
+    <figure class="card" id="p-scan" style="left: 980px; top: 330px; width: 820px; height: 600px">
+      <img src="../assets/img/hero_scan_fail.jpg" alt="">
+      <span class="tag">Laser profiler · height above table</span>
+      <span class="verdict bad" id="p-bad">Seating error</span>
+    </figure>
+    <span class="kicker" id="p-k" style="left: 120px; top: 356px">Failed assemblies each check misses · out of 165</span>
+    <div class="miss" id="p-m0" style="top: 440px"><span class="name">Program self-check</span><span class="track"><span class="bar"></span></span><span class="n">0</span></div>
+    <div class="miss" id="p-m1" style="top: 580px"><span class="name">RGB-D verifier</span><span class="track"><span class="bar"></span></span><span class="n">0</span></div>
+    <div class="miss ours" id="p-m2" style="top: 720px"><span class="name">Laser inspection</span><span class="track"><span class="bar"></span></span><span class="n">0</span></div>
+    <p class="fine" id="p-fine" style="left: 120px; top: 900px">Laser inspection also sends 21 of 135 good assemblies to recovery; 20 of those stay good.</p>
+  </section>
+
+  <!-- 4 · the method, four beats -->
+  <section class="scene" id="s-method">
+    <h2 class="small" id="m-h" style="left: 118px; top: 112px">Two loops. <span class="dim">Better recovery. Better practice.</span></h2>
+    <div id="m-ticks"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <div class="beat" id="m-b0"><span class="kicker blue">Real robot</span><h3>Deploy. Scan. Keep what failed.</h3>
+      <p>After every release a laser profiler measures seating height, tilt and lateral error.</p></div>
+    <div class="beat" id="m-b1"><span class="kicker blue">Simulation</span><h3>Rebuild the failures.</h3>
+      <p>Simulation models that reproduce the observed failures are kept, and yield states to practice on.</p></div>
+    <div class="beat" id="m-b2"><span class="kicker blue">Simulation</span><h3>Practice what is still unsolved.</h3>
+      <p>Three coding agents revise the recovery program on the states it cannot solve yet.</p></div>
+    <div class="beat" id="m-b3"><span class="kicker blue">Real → simulation</span><h3>Update the practice itself.</h3>
+      <p>Practice that removed real failures earns credit. Credit decides what is practiced next.</p></div>
+    <figure class="card" id="m-panel">
+      <img class="full" id="m-scan" alt="">
+      <img class="full" id="m-rebuild" alt="">
+      <div id="m-grid"><img id="m-g0" alt=""><img id="m-g1" alt=""><img id="m-g2" alt=""><img id="m-g3" alt=""></div>
+      <div id="m-gen">
+        <h4>The generator keeps finding unsolved states</h4>
+        <div class="gen-row head"><span>Generator</span><span>Round 2</span><span>Round 3</span></div>
+        <div id="m-gen-rows"></div>
+        <p class="fine">Practice states, out of 16, that the current recovery program still fails. Gear Mesh Insertion.</p>
+      </div>
+      <span class="tag" id="m-tag">Simulation</span>
+    </figure>
+  </section>
+
+  <!-- 5 · the site's "One scan. Many ways back." stage, recorded step by step -->
+  <section class="scene" id="s-reason">
+    <h2 class="small" id="r-h" style="left: 118px; top: 112px">One scan. <span class="dim">Many ways back.</span></h2>
+    <img class="stage" id="r-a" alt="">
+    <img class="stage" id="r-b" alt="">
+    <p class="fine" id="r-fine">Recorded simulation episodes of learned recovery programs · point cloud drawn from the CAD model at that state</p>
+  </section>
+
+  <!-- 6 · the physical robot (Table 2) -->
+  <section class="scene" id="s-robot">
+    <h2 class="small" id="b-h" style="left: 118px; top: 62px">One round of practice. <span class="dim">Then back on the robot.</span></h2>
+    <span class="kicker run-label" id="b-l0" style="left: 120px">Assembly program alone</span>
+    <span class="kicker blue run-label" id="b-l1" style="left: 980px">RePract · recovery</span>
+    <figure class="card run" id="b-p0" style="left: 120px"><img id="b-fail" alt=""><span class="tag real" id="b-t0">Real robot</span></figure>
+    <figure class="card run" id="b-p1" style="left: 980px"><img id="b-rec" alt=""><span class="tag real" id="b-t1">Real robot</span></figure>
+    <p class="run-cap" id="b-c0" style="left: 120px"></p>
+    <p class="run-cap" id="b-c1" style="left: 980px"></p>
+    <div class="result" id="b-r0" style="top: 800px"></div>
+    <div class="result" id="b-r1" style="top: 880px"></div>
+    <p class="fine" id="b-fine" style="left: 120px; top: 986px">Successes out of 10 on the physical robot, after one practice round. ASPIRE is the baseline without recovery.</p>
+  </section>
+
+  <!-- 7 · results (Table 1, Figure 4A) -->
+  <section class="scene" id="s-results">
+    <div class="glow" style="background: radial-gradient(ellipse 50% 60% at 26% 50%, rgba(79, 125, 255, 0.15), transparent 70%)"></div>
+    <span class="kicker" id="s-k" style="left: 124px; top: 236px">Six tasks · 50 held-out layouts each</span>
+    <div id="big"><span id="big-n">45.0</span><small>%</small></div>
+    <p class="lede" id="s-l1" style="left: 124px; top: 610px; color: var(--ink); font-size: 40px; white-space: nowrap">success on six precision assembly tasks</p>
+    <p class="lede" id="s-l2" style="left: 124px; top: 674px; white-space: nowrap">strongest baseline 52.3%</p>
+    <svg id="chart" width="960" height="600" viewBox="0 0 960 600"></svg>
+    <p class="lede" id="s-cap" style="left: 124px; top: 860px; width: 1500px; font-size: 28px">Same held-out layouts each round. The assembly program stays frozen; only recovery changes.</p>
+    <p class="fine" id="s-fine" style="left: 124px; top: 946px">Evaluated in a simulator the method never sees inside.</p>
+  </section>
+
+  <!-- 8 · end card -->
+  <section class="scene" id="s-end">
+    <div class="glow"></div>
+    <span class="mark" id="e-kicker" style="left: 122px; top: 190px">RePract</span>
+    <h1 id="e-l1" style="left: 114px; top: 264px; font-size: 128px">Practice to Recover,</h1>
+    <h1 id="e-l2" class="dim" style="left: 114px; top: 390px; font-size: 128px">Learn to Practice.</h1>
+    <p class="lede" id="e-sub" style="left: 122px; top: 566px; font-size: 34px; white-space: nowrap">Recursive self-improvement of assembly recovery through real-to-sim practice</p>
+    <p class="authors" id="e-authors" style="left: 122px; top: 716px">
+      <span>Zhiling Chen<sup>1</sup></span><span>Jingzhan Ge<sup>1</sup></span><span>Guanxiang Jing<sup>1</sup></span><span>Ruimin Chen<sup>1</sup></span><span>Mohsen Imani<sup>2</sup></span><span>Farhad Imani<sup>1</sup></span></p>
+    <p class="affil" id="e-affil" style="left: 122px; top: 778px"><span><sup>1</sup>University of Connecticut</span><span><sup>2</sup>University of California, Irvine</span></p>
+  </section>
+</div>
+
+<script type="module">
+// Every number shown is from the paper, as on the project page (js/data.js): Table 7 (misses), Table 3 (generator),
+// Table 2 (physical robot), Table 1 and Figure 4A (results).
+const FPS = 30;
+const DURATION = 91.8;
+const LENGTHS = { open: 8.6, title: 5, problem: 11, method: 16, reason: 14.2, robot: 21, results: 9, end: 7 }; // seconds, in order
+const SCENES = {};
+Object.entries(LENGTHS).reduce((at, [name, len]) => { SCENES[name] = [at, at + len]; return at + len; }, 0);
+if (Math.abs(SCENES.end[1] - DURATION) > 1e-6) console.error(`DURATION should be ${SCENES.end[1]}`);
+const MISSED = [42, 8, 0];
+const GENERATOR = [["Frozen generator", [0, 0]], ["Frequency-only update", [0, 0]], ["RePract", [12, 13]]];
+const REAL = [["Dual-Shaft Cover Assembly", 1, 10], ["Gear Mesh Insertion", 2, 8]]; // task, ASPIRE, RePract, out of 10
+const ROUNDS = { success: [45.0, 63.0, 66.0, 71.7], recovery: [0, 32.7, 38.2, 48.5] };
+const RUNS = [ // what each pair of recordings shows, and the speed of each part of the recovery clip
+  { fail: "rb_cover_fail", rec: "rb_cover_rec", failSpeed: 3.6, recSpeed: [3.3, 10],
+    left: "The cover is left on the housing, not seated.", fix: "The arm seats the cover, and the profiler scans again." },
+  { fail: "rb_gear_fail", rec: "rb_gear_rec", failSpeed: 4.1, recSpeed: [3.5, 9],
+    left: "The gear is left on top of the teeth, not in mesh.", fix: "The arm seats the gear, and the profiler scans again." },
+];
+
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const span = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+
+// an element comes in at `a` (rising a little) and, if `b` is given, leaves at `b`
+const life = (el, t, a, b = Infinity, rise = 26) => {
+  const k = ease(span(t, a, a + 0.7)), out = b === Infinity ? 1 : 1 - span(t, b - 0.35, b);
+  el.style.opacity = Math.min(k, out);
+  el.style.transform = `translateY(${(1 - k) * rise}px)`;
+};
+const alpha = (el, v) => { el.style.opacity = v; el.style.visibility = v > 0.001 ? "visible" : "hidden"; };
+const between = (t, a, b, f = 0.35) => Math.min(span(t, a, a + f), 1 - span(t, b - f, b));
+
+// recorded clips are folders of numbered frames; show(img, clip, s) puts the frame for second `s` of the clip in img
+let CLIPS = {};
+let loading = [];
+const show = (img, clip, seconds) => {
+  const c = CLIPS[clip];
+  if (!c) return 0;
+  const n = Math.max(0, Math.min(c.n - 1, Math.floor(seconds * FPS + 1e-6)));
+  const src = `/work/frames/${clip}/${String(n).padStart(5, "0")}.${c.ext}`;
+  if (img.dataset.at !== src) {
+    img.dataset.at = src;
+    img.src = src;
+    loading.push(img.decode().catch(() => {}));
+  }
+  return n;
+};
+const speed = (x) => `Real robot · ${x}× speed`;
+
+// ── things built once ──
+const pips = (k) => `<span class="gen-cell"><span class="pips">${Array.from({ length: 16 }, (_, i) => `<i${i < k ? ' class="on"' : ""}></i>`).join("")}</span>${k}/16</span>`;
+$("m-gen-rows").innerHTML = GENERATOR.map(([name, r], i) =>
+  `<div class="gen-row${i === 2 ? " ours" : ""}"><span>${name}</span>${pips(r[0])}${pips(r[1])}</div>`).join("");
+const dots = (k, cls) => `<span class="dots ${cls}">${Array.from({ length: 10 }, (_, i) => `<i data-i="${i}"></i>`).join("")}</span>`;
+REAL.forEach(([task], i) => {
+  $(`b-r${i}`).innerHTML = `<span class="task">${task}</span>
+    <span class="who" style="left: 560px">ASPIRE</span>${dots(0, "base").replace('class="dots', 'style="left: 668px" class="dots')}<span class="score base" style="left: 1010px">0/10</span>
+    <span class="who" style="left: 1150px; color: var(--blue-2)">RePract</span>${dots(0, "ours").replace('class="dots', 'style="left: 1268px" class="dots')}<span class="score" style="left: 1610px">0/10</span>`;
+});
+const X = (i) => 70 + i * 205, Y = (v) => 520 - v * 4.6; // chart: rounds across, percent up
+const chart = $("chart");
+chart.innerHTML =
+  [0, 25, 50, 75, 100].map((v) => `<line x1="56" x2="700" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,0.08)"/><text x="40" y="${Y(v) + 6}" text-anchor="end">${v}</text>`).join("") +
+  [0, 1, 2, 3].map((i) => `<text x="${X(i)}" y="566" text-anchor="middle">R${i}</text>`).join("") +
+  ["recovery", "success"].map((k) => `<path id="c-${k}" fill="none" stroke="${k === "success" ? "#4f7dff" : "#f4f5f7"}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>` +
+    ROUNDS[k].map((v, i) => `<g id="c-${k}-${i}"><circle cx="${X(i)}" cy="${Y(v)}" r="${i === 3 ? 9 : 7}" fill="${i === 3 ? (k === "success" ? "#4f7dff" : "#f4f5f7") : "#050607"}" stroke="${k === "success" ? "#4f7dff" : "#f4f5f7"}" stroke-width="3"/>` +
+      (i < 3 ? `<text class="v" x="${X(i) + (v ? 0 : 46)}" y="${Y(v) + (k === "success" ? -20 : v ? 38 : 8)}" text-anchor="middle">${v}%</text>`
+        : `<text class="end" x="${X(i) + 24}" y="${Y(v) + 6}" fill="${k === "success" ? "#4f7dff" : "#f4f5f7"}">${v}%</text><text class="end-label" x="${X(i) + 26}" y="${Y(v) + 34}" fill="${k === "success" ? "#8fb0ff" : "#9aa0aa"}">${k === "success" ? "End-to-end success" : "Recovery rate"}</text>`) +
+      "</g>").join("")).join("");
+// the line of a series up to progress p (0 = first round, 3 = last), and its value there
+const along = (k, p) => {
+  const v = ROUNDS[k], i = Math.min(2, Math.floor(p)), f = Math.min(1, p - i);
+  const pts = v.slice(0, i + 1).map((y, j) => [X(j), Y(y)]);
+  pts.push([X(i) + (X(i + 1) - X(i)) * f, Y(v[i] + (v[i + 1] - v[i]) * f)]);
+  return { d: "M" + pts.map((q) => q.map((n) => n.toFixed(1)).join(" ")).join("L"), value: v[i] + (v[i + 1] - v[i]) * f };
+};
+
+// ── the scenes: each takes the time since its own start ──
+const draw = {
+  open(t) {
+    show($("open-clip"), "open", t - 0.2);
+    life($("open-c1"), t, 0.5, 4.9);
+    life($("open-c2"), t, 5.2); // the arm starts to withdraw here; the last frame then holds
+  },
+  title(t) {
+    life($("t-kicker"), t, 0.35);
+    life($("t-l1"), t, 0.5, Infinity, 60);
+    life($("t-l2"), t, 0.8, Infinity, 60);
+    life($("t-sub"), t, 1.5);
+  },
+  problem(t) {
+    life($("p-h"), t, 0.3);
+    life($("p-lede"), t, 0.7, 6.3);
+    life($("p-rgb"), t, 1.0, 6.3);
+    life($("p-scan"), t, 2.4, 6.3);
+    life($("p-bad"), t, 3.4, Infinity, 0);
+    life($("p-k"), t, 6.5);
+    MISSED.forEach((n, i) => {
+      const row = $(`p-m${i}`), at = 6.8 + i * 0.5, k = ease(span(t, at + 0.2, at + 1.3));
+      life(row, t, at);
+      row.querySelector(".bar").style.width = `${(n / 42) * 100 * k}%`;
+      row.querySelector(".n").textContent = Math.round(n * k);
+    });
+    life($("p-fine"), t, 8.8);
+  },
+  method(t) {
+    life($("m-h"), t, 0.3);
+    const b = Math.min(3, Math.floor(t / 4)); // four beats of four seconds
+    for (let i = 0; i < 4; i++) {
+      life($(`m-b${i}`), t, i * 4 + (i ? 0.1 : 0.5), i < 3 ? (i + 1) * 4 : Infinity);
+      $("m-ticks").children[i].firstChild.style.width = `${span(t, i * 4, i * 4 + 4) * 100}%`;
+    }
+    alpha($("m-ticks"), span(t, 0.4, 0.9));
+    alpha($("m-panel"), span(t, 0.5, 1.1));
+    alpha($("m-scan"), t < 4.3 ? 1 : 0); // each picture fades in over the one before it
+    alpha($("m-rebuild"), t < 8.3 ? span(t, 3.9, 4.25) : 0);
+    alpha($("m-grid"), span(t, 7.9, 8.25));
+    if (t < 4.3) show($("m-scan"), "m_scan", t - 0.1);
+    if (t > 3.8 && t < 8.3) show($("m-rebuild"), "m_rebuild", t - 4);
+    if (t > 7.8) ["g_gear", "g_bearing", "g_bushing", "g_shaft"].forEach((c, i) => show($(`m-g${i}`), c, t - 8));
+    $("m-grid").style.filter = `brightness(${1 - 0.72 * span(t, 12.1, 12.7)})`;
+    const g = ease(span(t, 12.3, 13));
+    alpha($("m-gen"), g);
+    $("m-gen").style.transform = `translateY(${(1 - g) * 20}px)`;
+    const tag = $("m-tag");
+    tag.textContent = b === 0 ? speed(4.75) : "Simulation";
+    tag.classList.toggle("real", b === 0);
+    alpha(tag, 1 - span(t, 12.1, 12.5));
+  },
+  reason(t) {
+    life($("r-h"), t, 0.3);
+    alpha($("r-a"), between(t, 0.5, 7.25, 0.3));
+    alpha($("r-b"), between(t, 7.15, 14.2, 0.3));
+    if (t < 7.3) show($("r-a"), "reason_second_cover_00", t - 0.55);
+    if (t > 7.1) show($("r-b"), "reason_gear_mesh_03", t - 7.3);
+    alpha($("r-fine"), span(t, 1, 1.6));
+  },
+  robot(t) {
+    life($("b-h"), t, 0.3);
+    alpha($("b-l0"), span(t, 0.6, 1));
+    alpha($("b-l1"), span(t, 0.6, 1));
+    const k = t < 10.2 ? 0 : 1, run = RUNS[k], u = t - k * 9.6; // the second pair starts 9.6 s after the first
+    const on = k === 0 ? between(t, 0.6, 10.2, 0.3) : span(t, 10.2, 10.5);
+    const recT = u - 4.7, playing = recT > 0;
+    for (const id of ["b-p0", "b-p1", "b-c0", "b-c1"]) alpha($(id), on);
+    show($("b-fail"), run.fail, u - 0.9);
+    const n = show($("b-rec"), run.rec, recT);
+    $("b-fail").style.filter = `brightness(${1 - 0.5 * span(u, 4.4, 4.9)})`;
+    $("b-rec").style.filter = `brightness(${0.5 + 0.5 * span(u, 4.4, 4.9)})`;
+    $("b-t0").textContent = speed(run.failSpeed);
+    $("b-t1").textContent = speed(run.recSpeed[CLIPS[run.rec] && n >= CLIPS[run.rec].cuts[1] ? 1 : 0]);
+    $("b-c0").textContent = run.left;
+    $("b-c1").textContent = run.fix;
+    $("b-c0").style.color = playing ? "var(--ink-3)" : "var(--ink)";
+    $("b-c1").style.color = playing ? "var(--ink)" : "var(--ink-3)";
+    REAL.forEach(([, base, ours], i) => {
+      const at = i === 0 ? 8.4 : 18.0, row = $(`b-r${i}`), p = span(t, at + 0.3, at + 1.5);
+      life(row, t, at);
+      row.querySelectorAll(".dots").forEach((d, j) => {
+        const upto = Math.round((j ? ours : base) * p);
+        d.querySelectorAll("i").forEach((dot, q) => dot.classList.toggle("on", q < upto));
+        row.querySelectorAll(".score")[j].textContent = `${upto}/10`;
+      });
+    });
+    alpha($("b-fine"), span(t, 8.8, 9.4));
+  },
+  results(t) {
+    life($("s-k"), t, 0.3);
+    life($("big"), t, 0.5, Infinity, 40);
+    life($("s-l1"), t, 0.9);
+    alpha($("chart"), span(t, 0.9, 1.5));
+    const p = 3 * smooth(span(t, 1.6, 5.4));
+    for (const k of ["success", "recovery"]) {
+      const a = along(k, p);
+      $(`c-${k}`).setAttribute("d", a.d);
+      ROUNDS[k].forEach((_, i) => alpha($(`c-${k}-${i}`), span(p, i - 0.12, i - 0.02) * span(t, 1.3, 1.7)));
+      if (k === "success") $("big-n").textContent = a.value.toFixed(1);
+    }
+    life($("s-l2"), t, 5.5);
+    life($("s-cap"), t, 5.9);
+    life($("s-fine"), t, 6.3);
+  },
+  end(t) {
+    life($("e-kicker"), t, 0.3);
+    life($("e-l1"), t, 0.4, Infinity, 50);
+    life($("e-l2"), t, 0.65, Infinity, 50);
+    life($("e-sub"), t, 1.1);
+    life($("e-authors"), t, 1.6);
+    life($("e-affil"), t, 1.9);
+  },
+};
+
+// Draw the film at time T (seconds). Resolves when the frames it put on screen have loaded.
+window.renderAt = (T) => {
+  loading = [];
+  for (const [name, [a, b]] of Object.entries(SCENES)) {
+    const v = T < a || T >= b ? 0 : Math.min(span(T, a, a + 0.35), name === "end" ? 1 - span(T, b - 0.8, b) : 1 - span(T, b - 0.35, b));
+    const el = $(`s-${name}`);
+    if (T >= a && T < b) { el.style.visibility = "visible"; el.style.opacity = v; draw[name](T - a); }
+    else alpha(el, 0);
+  }
+  return Promise.all(loading);
+};
+
+CLIPS = await (await fetch("/work/clips.json")).json();
+await document.fonts.ready;
+await Promise.all(["600 100px Geist", "400 30px Geist", "500 20px Geist", '500 19px "Geist Mono"', '400 17px "Geist Mono"'].map((f) => document.fonts.load(f)));
+await Promise.all([...document.images].filter((i) => i.getAttribute("src")).map((i) => i.decode().catch(() => {})));
+
+const q = new URLSearchParams(location.search);
+if (!q.has("capture")) { // watching in a browser: fit the window, then hold ?t= or play in real time
+  const fit = () => { $("film").style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };
+  fit();
+  addEventListener("resize", fit);
+  if (q.has("t")) await window.renderAt(+q.get("t"));
+  else { const t0 = performance.now(); const tick = (now) => { window.renderAt(((now - t0) / 1000) % DURATION); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+}
+window.filmReady = true;
+</script>
+</body>
+</html>

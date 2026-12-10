@@ -1,0 +1,233 @@
+{
+ "gear_mesh_00": {
+  "task": "Gear Mesh Insertion",
+  "name": "Roll a standing gear onto its back",
+  "failure": "off_shaft/on_edge",
+  "video": "gear_mesh_00.mp4",
+  "poster": "gear_mesh_00.jpg",
+  "frames": 360,
+  "tick_step": 3,
+  "renderer": "isaac",
+  "seconds": 12.9
+ },
+ "gear_mesh_01": {
+  "task": "Gear Mesh Insertion",
+  "name": "Flip an upside-down gear hub-up",
+  "failure": "off_shaft/upside_down",
+  "video": "gear_mesh_01.mp4",
+  "poster": "gear_mesh_01.jpg",
+  "frames": 336,
+  "tick_step": 6,
+  "renderer": "isaac",
+  "seconds": 12.1
+ },
+ "gear_mesh_02": {
+  "task": "Gear Mesh Insertion",
+  "name": "Lay a cocked gear flat and re-pick",
+  "failure": "on_tips/cocked",
+  "video": "gear_mesh_02.mp4",
+  "poster": "gear_mesh_02.jpg",
+  "frames": 291,
+  "tick_step": 3,
+  "renderer": "isaac",
+  "seconds": 10.6
+ },
+ "gear_mesh_03": {
+  "task": "Gear Mesh Insertion",
+  "name": "Re-phase a gear stuck on the teeth",
+  "failure": "on_tips/level",
+  "video": "gear_mesh_03.mp4",
+  "poster": "gear_mesh_03.jpg",
+  "frames": 289,
+  "tick_step": 2,
+  "renderer": "isaac",
+  "seconds": 10.5
+ },
+ "gear_mesh_04": {
+  "task": "Gear Mesh Insertion",
+  "name": "Pick up a dropped gear and insert",
+  "failure": "off_shaft/flat",
+  "video": "gear_mesh_04.mp4",
+  "poster": "gear_mesh_04.jpg",
+  "frames": 208,
+  "tick_step": 2,
+  "renderer": "isaac",
+  "seconds": 7.8
+ },
+ "bearing_00": {
+  "task": "Bearing Insertion",
+  "name": "Press a cocked bearing into its pocket",
+  "failure": "high/cocked (5.6 deg, 3.7 mm proud)",
+  "video": "bearing_00.mp4",
+  "poster": "bearing_00.jpg",
+  "frames": 222,
+  "tick_step": 1,
+  "renderer": "isaac",
+  "seconds": 8.3
+ },
+ "bearing_01": {
+  "task": "Bearing Insertion",
+  "name": "Press a tipped bearing down twice",
+  "failure": "tipped (52.9 deg, 8.4 mm proud)",
+  "video": "bearing_01.mp4",
+  "poster": "bearing_01.jpg",
+  "frames": 296,
+  "tick_step": 1,
+  "renderer": "isaac",
+  "seconds": 10.8
+ },
+ "bearing_02": {
+  "task": "Bearing Insertion",
+  "name": "Pull out a tipped bearing and reinsert",
+  "failure": "tipped (44 deg, 7.1 mm proud, 5.6 mm off)",
+  "video": "bearing_02.mp4",
+  "poster": "bearing_02.jpg",
+  "frames": 352,
+  "tick_step": 3,
+  "renderer": "isaac",
+  "seconds": 12.6
+ },
+ "bearing_03": {
+  "task": "Bearing Insertion",
+  "name": "Lift a bearing off the housing, reinsert",
+  "failure": "off_target (flat on the end band, 13.8 mm off, 8.5 mm high)",
+  "video": "bearing_03.mp4",
+  "poster": "bearing_03.jpg",
+  "frames": 348,
+  "tick_step": 3,
+  "renderer": "isaac",
+  "seconds": 12.5
+ },
+ "bushing_00": {
+  "task": "Bushing Insertion",
+  "name": "Pick up a dropped bushing and insert",
+  "failure": "dropped",
+  "video": "bushing_00.mp4",
+  "poster": "bushing_00.jpg",
+  "frames": 323,
+  "tick_step": 4,
+  "renderer": "isaac",
+  "seconds": 11.7
+ },
+ "bushing_01": {
+  "task": "Bushing Insertion",
+  "name": "Move a bushing clear of the housing",
+  "failure": "dropped",
+  "video": "bushing_01.mp4",
+  "poster": "bushing_01.jpg",
+  "frames": 284,
+  "tick_step": 3,
+  "renderer": "isaac",
+  "seconds": 10.4
+ },
+ "bushing_02": {
+  "task": "Bushing Insertion",
+  "name": "Pull off a jammed bushing and reinsert",
+  "failure": "high",
+  "video": "bushing_02.mp4",
+  "poster": "bushing_02.jpg",
+  "frames": 301,
+  "tick_step": 5,
+  "renderer": "isaac",
+  "seconds": 10.9
+ },
+ "bushing_03": {
+  "task": "Bushing Insertion",
+  "name": "Lift a bushing off the housing",
+  "failure": "off_target (knocked onto the housing top)",
+  "video": "bushing_03.mp4",
+  "poster": "bushing_03.jpg",
+  "frames": 295,
+  "tick_step": 5,
+  "renderer": "isaac",
+  "seconds": 10.7
+ },
+ "shaft_00": {
+  "task": "Shaft Insertion",
+  "name": "Stand up a lying shaft, then insert",
+  "failure": "lying (103 deg, collar end on the bearing)",
+  "video": "shaft_00.mp4",
+  "poster": "shaft_00.jpg",
+  "frames": 352,
+  "tick_step": 4,
+  "renderer": "isaac",
+  "seconds": 12.6
+ },
+ "shaft_01": {
+  "task": "Shaft Insertion",
+  "name": "Move a shaft from housing into bore",
+  "failure": "off_target (upright on the housing top, 21.9 mm from the bore)",
+  "video": "shaft_01.mp4",
+  "poster": "shaft_01.jpg",
+  "frames": 293,
+  "tick_step": 2,
+  "renderer": "isaac",
+  "seconds": 10.7
+ },
+ "shaft_02": {
+  "task": "Shaft Insertion",
+  "name": "Straighten a cocked shaft and push",
+  "failure": "cocked in the bore entry (10.7 deg, 7.8 mm high)",
+  "video": "shaft_02.mp4",
+  "poster": "shaft_02.jpg",
+  "frames": 254,
+  "tick_step": 2,
+  "renderer": "isaac",
+  "seconds": 9.4
+ },
+ "shaft_03": {
+  "task": "Shaft Insertion",
+  "name": "Clamp a leaning shaft back upright",
+  "failure": "leaning (31.4 deg, bottom in the bore entry)",
+  "video": "shaft_03.mp4",
+  "poster": "shaft_03.jpg",
+  "frames": 358,
+  "tick_step": 3,
+  "renderer": "isaac",
+  "seconds": 12.8
+ },
+ "shaft_04": {
+  "task": "Shaft Insertion",
+  "name": "Re-grasp a dropped shaft from the table",
+  "failure": "dropped (upright on the table, 39.8 mm from the bore)",
+  "video": "shaft_04.mp4",
+  "poster": "shaft_04.jpg",
+  "frames": 250,
+  "tick_step": 2,
+  "renderer": "isaac",
+  "seconds": 9.2
+ },
+ "second_cover_00": {
+  "task": "Dual-Shaft Cover Assembly",
+  "name": "Re-seat a tilted cover in place",
+  "failure": "off_target",
+  "video": "second_cover_00.mp4",
+  "poster": "second_cover_00.jpg",
+  "frames": 272,
+  "tick_step": 4,
+  "renderer": "isaac",
+  "seconds": 10.0
+ },
+ "second_cover_01": {
+  "task": "Dual-Shaft Cover Assembly",
+  "name": "Lift a cover off the shaft tops",
+  "failure": "off_target (lid resting on the shaft tops)",
+  "video": "second_cover_01.mp4",
+  "poster": "second_cover_01.jpg",
+  "frames": 343,
+  "tick_step": 3,
+  "renderer": "isaac",
+  "seconds": 12.3
+ },
+ "third_cover_00": {
+  "task": "Retainer Plate Placement",
+  "name": "Press, drag and seat a high plate",
+  "failure": "high",
+  "video": "third_cover_00.mp4",
+  "poster": "third_cover_00.jpg",
+  "frames": 275,
+  "tick_step": 4,
+  "renderer": "isaac",
+  "seconds": 10.1
+ }
+}

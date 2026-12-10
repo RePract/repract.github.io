@@ -1,0 +1,13 @@
+{
+  "open":          { "src": "real_world_videos/cover_failure1.mp4", "parts": [[19.0, 34.3, 2.4]] },
+  "m_scan":        { "src": "real_world_videos/gear_recover1.mp4", "parts": [[3.0, 22.0, 4.75]] },
+  "m_rebuild":     { "src": "assets/video/sim/second_cover_00.mp4", "parts": [[0.0, 4.2, 1]] },
+  "g_gear":        { "src": "assets/video/sim/gear_mesh_03.mp4", "parts": [[1.5, 9.9, 1]], "width": 640 },
+  "g_bearing":     { "src": "assets/video/sim/bearing_00.mp4", "parts": [[0.0, 8.2, 1]], "width": 640 },
+  "g_bushing":     { "src": "assets/video/sim/bushing_00.mp4", "parts": [[3.2, 11.6, 1]], "width": 640 },
+  "g_shaft":       { "src": "assets/video/sim/shaft_02.mp4", "parts": [[0.9, 9.3, 1]], "width": 640 },
+  "rb_cover_fail": { "src": "real_world_videos/cover_failure2.mp4", "parts": [[27.0, 39.8, 3.6]] },
+  "rb_cover_rec":  { "src": "real_world_videos/cover_recover2.mp4", "parts": [[133.0, 143.0, 3.3], [164.0, 184.0, 10]] },
+  "rb_gear_fail":  { "src": "real_world_videos/gear_failure1.mp4", "parts": [[16.0, 30.4, 4.1]] },
+  "rb_gear_rec":   { "src": "real_world_videos/gear_recover2.mp4", "parts": [[73.5, 85.0, 3.5], [88.0, 106.0, 9]] }
+}

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RePract</title>
+<meta name="description" content="Practice to Recover, Learn to Practice: recursive self-improvement of assembly recovery through real-to-sim practice.">
+<meta name="theme-color" content="#050607">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261210n">
+<script type="importmap">{ "imports": { "three": "./js/vendor/three/three.module.min.js", "three/addons/": "./js/vendor/three/jsm/" } }</script>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="wordmark" href="#top">RePract</a>
+  <nav aria-label="Sections">
+    <a href="#problem">Problem</a>
+    <a href="#tasks">Tasks</a>
+    <a href="#method">Method</a>
+    <a href="#robot">Robot</a>
+    <a href="#skills">Skills</a>
+    <a href="#results">Results</a>
+  </nav>
+  <span id="nav-cta"></span>
+</header>
+
+<main id="top">
+
+<!-- ───────────────────────── Hero ───────────────────────── -->
+<section class="hero">
+  <video id="hero-video" class="hero-video" muted loop playsinline autoplay preload="auto" poster="assets/video/hero.jpg"></video>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-body wrap">
+    <h1><span class="line"><span>Practice to Recover,</span></span><span class="line"><span class="dim">Learn to Practice.</span></span></h1>
+    <p class="subtitle">Recursive self-improvement of assembly recovery through real-to-sim practice</p>
+    <p class="authors">
+      <span>Zhiling Chen<sup>1</sup></span>
+      <span>Jingzhan Ge<sup>1</sup></span>
+      <span>Guanxiang Jing<sup>1</sup></span>
+      <span>Ruimin Chen<sup>1</sup></span>
+      <span>Mohsen Imani<sup>2</sup></span>
+      <span>Farhad Imani<sup>1</sup></span>
+    </p>
+    <p class="affil">
+      <span><sup>1</sup>University of Connecticut</span>
+      <span><sup>2</sup>University of California, Irvine</span>
+    </p>
+    <div class="actions" id="actions"></div>
+  </div>
+  <span class="hero-tag real" id="hero-tag">Real robot</span>
+</section>
+
+<!-- ───────────────────────── Numbers ───────────────────────── -->
+<section class="stats wrap" aria-label="Headline results">
+  <div class="stat reveal">
+    <p class="num"><span data-count="71.7" data-decimals="1">71.7</span><small>%</small></p>
+    <p class="what">success on six precision assembly tasks<br><span>strongest baseline 52.3%</span></p>
+  </div>
+  <div class="stat reveal">
+    <p class="num"><span data-count="8">8</span><small>/10</small></p>
+    <p class="what">Gear Mesh Insertion<br><span>physical robot, one practice round</span></p>
+  </div>
+  <div class="stat reveal">
+    <p class="num"><span data-count="10">10</span><small>/10</small></p>
+    <p class="what">Dual-Shaft Cover Assembly<br><span>physical robot, one practice round</span></p>
+  </div>
+  <div class="stat reveal">
+    <p class="num"><span data-count="25">25</span><small>µm</small></p>
+    <p class="what">tightest clearance<br><span>across the six tasks</span></p>
+  </div>
+</section>
+
+<!-- ───────────────────────── Why inspection ───────────────────────── -->
+<section id="why" class="wrap section">
+  <h2 class="reveal">Every line inspects. <span class="dim">Why stop at pass or fail?</span></h2>
+  <p class="lede reveal">Precision manufacturing already measures parts after assembly. A failed check usually ends there: the part is pulled for scrap or manual rework. RePract reads the same measurement as a description of what went wrong, and lets the robot recover.</p>
+
+  <div class="lanes reveal" id="lanes">
+    <figure class="lane" data-lane="today">
+      <figcaption class="lane-name">Today</figcaption>
+      <div class="lane-scene"></div>
+      <p class="lane-note" data-still="Out of tolerance. The part is pulled for scrap or manual rework.">A failed check ends there: scrap or manual rework.</p>
+      <ol class="lane-steps">
+        <li>Inspect</li>
+        <li class="bad">Fail</li>
+        <li class="end">Scrap or manual rework</li>
+      </ol>
+    </figure>
+    <figure class="lane ours" data-lane="ours">
+      <figcaption class="lane-name">RePract</figcaption>
+      <div class="lane-scene"></div>
+      <p class="lane-note" data-still="A failed check starts recovery. The part is re-seated and measured again.">A failed check starts recovery. The part is re-seated and measured again.</p>
+      <ol class="lane-steps">
+        <li>Inspect</li>
+        <li class="bad">Fail</li>
+        <li class="act">Recover</li>
+        <li>Re-inspect</li>
+        <li class="good">Pass</li>
+      </ol>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────────────────── Problem ───────────────────────── -->
+<section id="problem" class="wrap section">
+  <h2 class="reveal">Looks seated. <span class="dim">Isn’t.</span></h2>
+  <p class="lede reveal">A camera sees a finished assembly. A laser height map, taken after the gripper lets go, shows a gear sitting high. RePract trusts the measurement and learns from every failure it reveals.</p>
+
+  <div class="versus">
+    <figure class="panel panel-rgb reveal">
+      <img src="assets/img/hero_rgb.jpg" alt="Camera image of a gear assembly on the table" width="640" height="480">
+      <figcaption><span class="src">Camera · RGB</span><span class="verdict ok">Looks seated</span></figcaption>
+    </figure>
+    <figure class="panel panel-scan reveal">
+      <div class="scan-window">
+        <img src="assets/img/hero_scan_fail.jpg" alt="Laser height map of the same assembly; one gear sits higher than the others" width="589" height="388">
+        <span class="scanline" aria-hidden="true"></span>
+      </div>
+      <figcaption><span class="src">Laser profiler · height above table</span><span class="verdict bad">Seating error</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="missed" id="missed"></div>
+  <p class="fine reveal">Failures missed among 165 failed assemblies. Laser inspection also sends 21 of 135 good assemblies to recovery; 20 of those stay good.</p>
+</section>
+
+<!-- ───────────────────────── Tasks ───────────────────────── -->
+<section id="tasks" class="wrap section">
+  <h2 class="reveal">One gearbox. <span class="dim">Five tasks.</span></h2>
+  <p class="lede reveal">A two-stage gearbox we designed for this benchmark: 18 parts in a 110 × 50 × 46 mm housing, stacked from the bottom up, with clearances as small as 25 µm.</p>
+
+  <div class="tasks">
+    <div class="gearbox-stage" id="gearbox-stage">
+      <div class="gb-labels" id="gearbox-labels" aria-hidden="true"></div>
+      <p class="gb-hint">Drag to rotate</p>
+      <p class="gb-fallback">The 3D view needs WebGL.</p>
+    </div>
+
+    <ol class="task-steps">
+      <li data-step="0">
+        <span class="k">The assembly</span>
+        <h3>Closed, it hides everything.</h3>
+        <p>Three shafts, six bearings and two gear stages sit under one cover. Every layer has to seat before the next one fits.</p>
+      </li>
+      <li data-step="1">
+        <span class="k">Eight layers</span>
+        <h3>Taken apart, layer by layer.</h3>
+        <p>Housing, bearings, shafts, two gear stages, cover, bearings again, retainer plate. Five of these layers are tasks.</p>
+      </li>
+      <li data-step="2">
+        <span class="k">Task 1 · Tight clearance</span>
+        <h3>Bearing Insertion</h3>
+        <p>Seat a bearing in its bore in the housing. Every failure is a tilted or jammed bearing: 49 of 49.</p>
+        <p class="task-stat"><span>ASPIRE <b>1</b>/50</span><i>→</i><span class="ours">RePract <b>45</b>/50</span></p>
+      </li>
+      <li data-step="3">
+        <span class="k">Task 2 · Insertion</span>
+        <h3>Shaft Insertion</h3>
+        <p>Stand a shaft upright in its bearing. The shaft topples, lands off target or jams.</p>
+        <p class="task-stat"><span>ASPIRE <b>15</b>/50</span><i>→</i><span class="ours">RePract <b>22</b>/50</span></p>
+      </li>
+      <li data-step="4">
+        <span class="k">Task 3 · Insertion</span>
+        <h3>Bushing Insertion</h3>
+        <p>Slide a bushing down the output shaft, past the gears already in place.</p>
+        <p class="task-stat"><span>ASPIRE <b>33</b>/50</span><i>→</i><span class="ours">RePract <b>37</b>/50</span></p>
+      </li>
+      <li data-step="5">
+        <span class="k">Task 4 · Multi-point</span>
+        <h3>Dual-Shaft Cover Assembly</h3>
+        <p>Lower the cover over the shafts and onto the housing in one motion. 23 of 24 failures are near misses that look seated.</p>
+        <p class="task-stat"><span>ASPIRE <b>26</b>/50</span><i>→</i><span class="ours">RePract <b>44</b>/50</span></p>
+      </li>
+      <li data-step="6">
+        <span class="k">Task 5 · Multi-point</span>
+        <h3>Retainer Plate Placement</h3>
+        <p>Set the plate over the upper bearings. 21 of 27 failures are near misses.</p>
+        <p class="task-stat"><span>ASPIRE <b>23</b>/50</span><i>→</i><span class="ours">RePract <b>24</b>/50</span></p>
+      </li>
+      <li data-step="7">
+        <span class="k">Task 6 · Gear meshing</span>
+        <h3>Plus one from the NIST board.</h3>
+        <p>Gear Mesh Insertion comes from NIST Assembly Task Board #1, so one task is a public standard.</p>
+        <p class="task-stat"><span>ASPIRE <b>37</b>/50</span><i>→</i><span class="ours">RePract <b>43</b>/50</span></p>
+        <img class="task-thumb" src="assets/img/task_gear_mesh.jpg" alt="Gear Mesh Insertion on the NIST task board" loading="lazy">
+      </li>
+    </ol>
+  </div>
+  <p class="fine">Successes over 50 held-out layouts per task. ASPIRE is the strongest baseline without recovery, on the same model.</p>
+</section>
+
+<!-- ───────────────────────── Method ───────────────────────── -->
+<section id="method" class="wrap section">
+  <h2 class="reveal">Two loops. <span class="dim">Better recovery. Better practice.</span></h2>
+
+  <div class="method">
+    <div class="method-visual">
+      <svg id="loop" viewBox="0 0 560 440" role="img" aria-label="The RePract loop: deploy and inspect, generate practice, learn recovery, update the generator, then the next round" data-active="1">
+        <circle class="ring" cx="280" cy="230" r="140"/>
+        <path class="arc a2" d="M290.5 90.4A140 140 0 0 1 419.6 219.5"/>
+        <path class="arc a3" d="M419.6 240.5A140 140 0 0 1 290.5 369.6"/>
+        <path class="arc a4" d="M269.5 369.6A140 140 0 0 1 140.4 240.5"/>
+        <path class="arc a5" d="M140.4 219.5A140 140 0 0 1 269.5 90.4"/>
+        <path class="arc a1" d="M100 40C170 40 236 48 268 76"/>
+        <g class="node n1"><circle cx="84" cy="40" r="15"/><text x="84" y="45" text-anchor="middle">1</text></g>
+        <g class="node n2"><circle cx="280" cy="90" r="19"/><text x="280" y="96" text-anchor="middle">2</text></g>
+        <g class="node n3"><circle cx="420" cy="230" r="19"/><text x="420" y="236" text-anchor="middle">3</text></g>
+        <g class="node n4"><circle cx="280" cy="370" r="19"/><text x="280" y="376" text-anchor="middle">4</text></g>
+        <g class="node n5"><circle cx="140" cy="230" r="19"/><text x="140" y="236" text-anchor="middle">5</text></g>
+        <text class="lab l1" x="108" y="24">Assembly program</text>
+        <text class="lab l2" x="310" y="72">Deploy + inspect</text>
+        <text class="lab l3" x="448" y="236">Generate</text>
+        <text class="lab l4" x="310" y="400">Learn recovery</text>
+        <text class="lab l5" x="112" y="236" text-anchor="end">Update</text>
+        <text class="where" id="loop-where" x="280" y="224" text-anchor="middle">Simulation</text>
+        <text class="round" x="280" y="252" text-anchor="middle">round t → t + 1</text>
+      </svg>
+    </div>
+
+    <ol class="method-steps">
+      <li data-step="1" data-where="Simulation">
+        <span class="k">01 · Simulation, once</span>
+        <h3>Write the assembly program.</h3>
+        <p>A coding agent writes the assembly program in a simulated copy of the real cell. Then the program is frozen.</p>
+      </li>
+      <li data-step="2" data-where="Real robot">
+        <span class="k">02 · Real robot</span>
+        <h3>Deploy. Scan. Keep what failed.</h3>
+        <p>After every release a laser profiler measures seating height, tilt and lateral error. Unconfirmed assemblies go to recovery. What still fails becomes a failure record.</p>
+      </li>
+      <li data-step="3" data-where="Simulation">
+        <span class="k">03 · Simulation</span>
+        <h3>Rebuild the failures.</h3>
+        <p>Simulation models that reproduce the observed failure classes are kept. Running the frozen program in them yields recovery states to practice on.</p>
+      </li>
+      <li data-step="4" data-where="Simulation">
+        <span class="k">04 · Simulation</span>
+        <h3>Practice what is still unsolved.</h3>
+        <p>Three coding agents revise the recovery program on the states it cannot solve yet. Held-out states pick the one to deploy.</p>
+      </li>
+      <li data-step="5" data-where="Real → simulation">
+        <span class="k">05 · Real → simulation</span>
+        <h3>Update the practice itself.</h3>
+        <p>Practice that removed real failures earns credit. Credit decides which simulations are sampled in the next round.</p>
+      </li>
+    </ol>
+  </div>
+
+  <details class="more reveal">
+    <summary>Overview figure from the paper</summary>
+    <img class="overview-img" src="assets/img/overview.jpg" alt="Overview of RePract: simulation setup, real-world deployment and failure feedback, failure-grounded practice generation, adaptive recovery skill learning, and practice generator update" width="2090" height="1075" loading="lazy">
+  </details>
+</section>
+
+<!-- ───────────────────────── Robot ───────────────────────── -->
+<section id="robot" class="wrap section">
+  <h2 class="reveal">One round of practice. <span class="dim">Then back on the robot.</span></h2>
+  <p class="lede reveal">Two xArm6 arms share the cell. One assembles. The other carries a Keyence LJ-X8200 laser profiler.</p>
+
+  <div class="real-results" id="real-results"></div>
+
+  <div class="runs reveal" id="runs">
+    <div class="chips" id="run-tabs" role="tablist" aria-label="Recorded runs on the robot"></div>
+    <div class="run-stage" id="run-stage"></div>
+    <p class="fine">Recorded on the physical cell. Clips are shortened in time only: waiting plays 30× faster, the profiler’s sweep 5×, arm motion 2× to 3×.</p>
+  </div>
+
+  <div class="cases reveal">
+    <div class="chips" id="case-tabs" role="tablist" aria-label="Recovery cases"></div>
+    <div class="case-stage" id="case-stage"></div>
+  </div>
+</section>
+
+<!-- ───────────────────────── Scan, read, recover ───────────────────────── -->
+<section id="reason" class="wrap section">
+  <h2 class="reveal">One scan. <span class="dim">Many ways back.</span></h2>
+  <p class="lede reveal">Inspection reports how the part sits: how high, how tilted, how far off. The recovery program takes it from there. It reads the state and picks a different way back for each one.</p>
+
+  <div class="reason reveal">
+    <div class="chips" id="reason-tasks" role="tablist" aria-label="Assembly tasks"></div>
+    <div class="reason-stage">
+      <div class="reason-scene" id="reason-scene"></div>
+      <div class="reason-trace" id="reason-trace" aria-live="off"></div>
+    </div>
+    <div class="chips states" id="reason-states" role="tablist" aria-label="Failed states of this task"></div>
+  </div>
+  <p class="fine reveal">Each case is a recorded simulation episode of a learned recovery program. The numbers are the part’s deviation from its seat before and after recovery, and the part moves along its recorded path. The point cloud is drawn from the CAD model at that state.</p>
+</section>
+
+<!-- ───────────────────────── Skills ───────────────────────── -->
+<section id="skills" class="wrap section">
+  <h2 class="reveal"><span id="skill-count">21</span> recovery skills. <span class="dim">Learned in simulation.</span></h2>
+
+  <div class="chips reveal" id="task-tabs" role="tablist" aria-label="Assembly tasks"></div>
+  <div class="screen reveal" id="skill-screen">
+    <video id="skill-video" muted loop playsinline preload="metadata"></video>
+    <div class="screen-shade" aria-hidden="true"></div>
+    <span class="tag">Simulation</span>
+    <span class="speed" id="skill-speed"></span>
+    <div class="screen-caption">
+      <p class="now" id="skill-name"></p>
+      <p class="from" id="skill-start"></p>
+    </div>
+    <div class="bar" aria-hidden="true"><span id="skill-bar"></span></div>
+  </div>
+  <ol class="strip" id="skill-list"></ol>
+</section>
+
+<!-- ───────────────────────── Results ───────────────────────── -->
+<section id="results" class="wrap section">
+  <h2 class="reveal">Practice in Isaac Sim. <span class="dim">Evaluate in MuJoCo.</span></h2>
+  <p class="lede reveal">Six tasks, 50 held-out layouts each, in a simulator the method never sees inside.</p>
+
+  <div class="bars" id="bars"></div>
+
+  <details class="more reveal">
+    <summary>Per-task results <span>RePract leads on four of six tasks</span></summary>
+    <div class="table-scroll"><table class="main-table" id="main-table"></table></div>
+    <p class="fine">Successes out of 50. Bold marks the best method on each task.</p>
+  </details>
+
+  <div class="result-grid">
+    <article class="card reveal">
+      <h3>Recovery improves every round</h3>
+      <div id="rounds-chart" class="chart"></div>
+      <p class="fine">Same held-out layouts each round. The assembly program stays frozen; only recovery changes.</p>
+    </article>
+    <article class="card reveal">
+      <h3>The generator keeps finding unsolved states</h3>
+      <div id="generator" class="generator"></div>
+      <p class="fine">Practice states, out of 16, that the current recovery program still fails. Gear Mesh Insertion.</p>
+    </article>
+  </div>
+
+  <details class="more reveal">
+    <summary>Where the frozen assembly program fails <span>165 failures in 300 runs</span></summary>
+    <div class="table-scroll"><div id="heatmap" class="heatmap"></div></div>
+  </details>
+</section>
+
+<!-- ───────────────────────── Limits + cite ───────────────────────── -->
+<section id="limits" class="wrap section narrow">
+  <h2 class="reveal small">Limits</h2>
+  <ul class="limits reveal">
+    <li>Recovery mostly handles parts that reached the target and ended tilted, misaligned or partially inserted. Parts that fall on the table or land upside down stay hard.</li>
+    <li>A person resets the scene between real trials.</li>
+  </ul>
+</section>
+
+<section id="cite" class="wrap section narrow">
+  <h2 class="reveal small">Cite</h2>
+  <div class="bibtex reveal">
+    <button type="button" id="copy-bib">Copy</button>
+<pre id="bib">@article{chen2026repract,
+  title  = {Practice to Recover, Learn to Practice: Recursive Self-Improvement
+            of Assembly Recovery through Real-to-Sim Practice},
+  author = {Chen, Zhiling and Ge, Jingzhan and Jing, Guanxiang and Chen, Ruimin
+            and Imani, Mohsen and Imani, Farhad},
+  year   = {2026}
+}</pre>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap footer">
+  <p>RePract</p>
+  <p>University of Connecticut · University of California, Irvine</p>
+</footer>
+
+<script src="js/skills.js?v=20261210n"></script>
+<script src="js/data.js?v=20261210n"></script>
+<script src="js/main.js?v=20261210n"></script>
+<script src="js/inspect.js?v=20261210n"></script>
+<script type="module" src="js/gearbox.js?v=20261210n"></script>
+<script type="module" src="js/inspect3d.js?v=20261210n"></script>
+<script type="module" src="js/reason3d.js?v=20261210n"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+{
+  "file": "hero.mp4",
+  "poster": "hero.jpg",
+  "seconds": 40.5,
+  "parts": [
+    {
+      "start": 0.0,
+      "kind": "real",
+      "source": "gear_recover1",
+      "from": 76.0,
+      "to": 88.0,
+      "speed": 3,
+      "crop": null,
+      "shows": "the arm seats the gear"
+    },
+    {
+      "start": 3.8,
+      "kind": "sim",
+      "source": "hero_sim",
+      "from": 0,
+      "to": 5,
+      "speed": 1,
+      "crop": null,
+      "shows": "part 1 of the simulation reel"
+    },
+    {
+      "start": 8.4,
+      "kind": "real",
+      "source": "cover_recover1",
+      "from": 2.5,
+      "to": 10.5,
+      "speed": 2,
+      "crop": null,
+      "shows": "the arm reaches for the cover"
+    },
+    {
+      "start": 12.0,
+      "kind": "sim",
+      "source": "hero_sim",
+      "from": 5,
+      "to": 10,
+      "speed": 1,
+      "crop": null,
+      "shows": "part 2 of the simulation reel"
+    },
+    {
+      "start": 16.6,
+      "kind": "real",
+      "source": "gear_recover2",
+      "from": 88.0,
+      "to": 106.0,
+      "speed": 5,
+      "crop": null,
+      "shows": "the profiler sweeps the gear assembly"
+    },
+    {
+      "start": 19.8,
+      "kind": "sim",
+      "source": "hero_sim",
+      "from": 10,
+      "to": 15,
+      "speed": 1,
+      "crop": null,
+      "shows": "part 3 of the simulation reel"
+    },
+    {
+      "start": 24.4,
+      "kind": "real",
+      "source": "cover_recover2",
+      "from": 133.0,
+      "to": 143.0,
+      "speed": 3,
+      "crop": null,
+      "shows": "the arm seats the cover"
+    },
+    {
+      "start": 27.33,
+      "kind": "sim",
+      "source": "hero_sim",
+      "from": 15,
+      "to": 20,
+      "speed": 1,
+      "crop": null,
+      "shows": "part 4 of the simulation reel"
+    },
+    {
+      "start": 31.93,
+      "kind": "real",
+      "source": "cover_recover2",
+      "from": 164.0,
+      "to": 189.0,
+      "speed": 6,
+      "crop": null,
+      "shows": "the profiler sweeps the cover assembly"
+    },
+    {
+      "start": 35.7,
+      "kind": "sim",
+      "source": "hero_sim",
+      "from": 20,
+      "to": 25,
+      "speed": 1,
+      "crop": null,
+      "shows": "part 5 of the simulation reel"
+    }
+  ]
+}

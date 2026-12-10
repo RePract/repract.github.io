@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Originals and intermediates the page does not load (see README.md)
+real_world_videos/
+assets/video/sim_mujoco/
+promo/work/
