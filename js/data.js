@@ -2,7 +2,7 @@
 
 // Set a URL to turn the matching button on. A video file (.mp4, .webm) plays in a window over the page, with the
 // picture next to it (same name, .jpg) shown before it starts; any other video link opens as a link.
-window.LINKS = { paper: "RePract.pdf", code: null, video: "promo/repract_promo.mp4" };
+window.LINKS = { paper: "https://arxiv.org/pdf/2612.18043", code: null, video: "promo/repract_promo.mp4" };
 
 // Table 7: 300 nominal executions (165 failed, 135 successful).
 window.INSPECTION = [

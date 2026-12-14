@@ -10,8 +10,8 @@ so that visitors of the published site do not keep old copies.
 
 ## Before it goes public
 
-- `js/data.js`: `LINKS.paper` points at `RePract.pdf` in this folder; change it to the arXiv link when there
-  is one. Set `LINKS.code` to turn that button on. `LINKS.video` points at the promo video in `promo/`, which plays in
+- `js/data.js`: `LINKS.paper` is the arXiv link; `RePract.pdf` in this folder is the copy the figures were taken
+  from. Set `LINKS.code` to turn that button on. `LINKS.video` points at the promo video in `promo/`, which plays in
   a window over the page; change it to a YouTube or other link once the video is hosted elsewhere.
 - Authors and affiliations are in the hero block of `index.html` and in the BibTeX block.
 
