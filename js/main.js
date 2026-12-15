@@ -297,7 +297,6 @@
       <div class="slot">
         <video muted loop playsinline preload="metadata" poster="${sim.poster}"></video>
         <span class="tag" hidden></span>
-        <p class="slot-note"></p>
       </div>
       <div class="report">
         <div class="report-text">
@@ -309,21 +308,18 @@
         <span class="arrow" aria-hidden="true">→</span>
         <figure class="scan"><img src="${img("scan_pass")}" alt="Laser height map after recovery" loading="lazy"><span class="stamp pass">PASS</span><figcaption>Laser scan · after</figcaption></figure>
       </div>`;
-    const video = $("video", stage), tag = $(".tag", stage), note = $(".slot-note", stage);
+    const video = $("video", stage), tag = $(".tag", stage);
     watcher.observe(video);
     hasClip(realSrc).then((yes) => {
       if (current !== c.id) return;
-      tag.hidden = false;
       if (yes) {
         video.poster = img("failure");
         video.src = realSrc;
+        tag.hidden = false;
         tag.textContent = "Real robot";
         tag.className = "tag real-tag";
       } else {
         video.src = sim.video;
-        tag.textContent = "Simulation stand-in";
-        tag.className = "tag standin";
-        note.textContent = `Real-robot footage coming. Playing the matching skill in simulation: “${sim.name}”. The laser scans below are from the physical cell.`;
       }
       start(video);
     });

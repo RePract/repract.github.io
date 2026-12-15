@@ -364,8 +364,6 @@ h3 { font-size: clamp(20px, 2vw, 26px); line-height: 1.15; letter-spacing: -0.03
   padding: 8px 10px; border-radius: 6px; background: rgba(5, 6, 7, 0.6); color: var(--ink); border: 1px solid var(--line-2); backdrop-filter: blur(6px);
 }
 .tag.real-tag { background: var(--pass); border-color: var(--pass); color: #06140b; font-weight: 500; }
-.tag.standin { border-style: dashed; }
-.slot-note { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; font-size: 13px; color: rgba(244, 245, 247, 0.78); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); max-width: 70ch; }
 .report { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: stretch; }
 .report-text { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(20px, 2.4vw, 30px); display: flex; flex-direction: column; gap: 18px; }
 .report-text .k { font: 400 11.5px/1.3 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); }
@@ -507,7 +505,6 @@ h3 { font-size: clamp(20px, 2vw, 26px); line-height: 1.15; letter-spacing: -0.03
   .bar-row { grid-template-columns: 1fr; gap: 8px; }
   .steps { grid-auto-flow: row; }
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .slot-note { display: none; }
   .scan figcaption { display: none; }
   .report .arrow { font-size: 20px; }
   .gen-head, .gen-row { grid-template-columns: 1fr 1fr; gap: 8px 12px; }
